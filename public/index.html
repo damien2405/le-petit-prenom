@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Le Petit Prénom</title>
+<meta name="description" content="Swipez des prénoms chacun de votre côté. Quand vous aimez le même, c'est un match.">
+<meta name="theme-color" content="#F7F3EE">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F7F3EE; --paper:#FFFFFF; --ink:#24212C; --ink2:#4A4655; --muted:#8C8796; --line:#E9E2DA; --line2:#F1ECE6;
+  --fille:#DF7F93; --fille-soft:#FBEAED;
+  --garcon:#5F97C2; --garcon-soft:#E7F0F8;
+  --mixte:#9C83C9; --mixte-soft:#F0EBF8;
+  --tout:#24212C;
+  --love:#EE6A78; --gold:#E3A93B; --no:#8C8796;
+  --r-xl:28px; --r-lg:20px; --r-md:14px;
+  --shadow: 0 1px 2px rgba(36,33,44,.04), 0 8px 24px rgba(36,33,44,.07);
+  --shadow-lg: 0 2px 4px rgba(36,33,44,.05), 0 24px 60px rgba(36,33,44,.14);
+  --serif: "Fraunces", Georgia, serif;
+  --sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overscroll-behavior:none}
+body{overflow:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+input{font:inherit;color:inherit}
+.app{position:relative;max-width:480px;margin:0 auto;height:100dvh;display:flex;flex-direction:column;padding-top:var(--safe-t)}
+.hidden{display:none!important}
+.serif{font-family:var(--serif)}
+
+/* ---------- Onboarding ---------- */
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;padding:calc(28px + var(--safe-t)) 28px calc(28px + var(--safe-b));overflow:auto}
+.ob-hero{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:18px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.01em}
+.logo-mark{width:34px;height:34px;border-radius:11px;background:var(--ink);display:grid;place-items:center}
+.logo-mark svg{width:20px;height:20px}
+.ob-title{font-family:var(--serif);font-weight:400;font-size:46px;line-height:1.02;letter-spacing:-.025em;margin:6px 0 0}
+.ob-title em{font-style:italic;color:var(--love)}
+.ob-sub{color:var(--ink2);font-size:17px;line-height:1.5;max-width:30ch;margin:0}
+.ob-names{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.ob-names span{font-family:var(--serif);font-size:15px;padding:6px 12px;border-radius:99px;background:var(--paper);border:1px solid var(--line);color:var(--ink2)}
+.ob-actions{display:flex;flex-direction:column;gap:10px}
+.btn{height:54px;border-radius:16px;font-weight:600;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .15s ease, background .2s, opacity .2s}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--ink);color:#fff}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn-soft{background:var(--paper);border:1px solid var(--line)}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-weight:500;margin-bottom:24px;align-self:flex-start;padding:6px 0}
+.form-title{font-family:var(--serif);font-size:34px;font-weight:400;letter-spacing:-.02em;margin:0 0 6px;line-height:1.1}
+.form-sub{color:var(--muted);margin:0 0 28px;line-height:1.5}
+.field{display:block;margin-bottom:14px}
+.field label{display:block;font-size:13px;font-weight:600;color:var(--ink2);margin:0 0 7px 4px}
+.input{width:100%;height:56px;border-radius:16px;border:1.5px solid var(--line);background:var(--paper);padding:0 18px;font-size:18px;outline:none;transition:border-color .2s, box-shadow .2s}
+.input:focus{border-color:var(--ink);box-shadow:0 0 0 4px rgba(36,33,44,.06)}
+.input.code{font-family:var(--serif);letter-spacing:.32em;text-transform:uppercase;text-align:center;font-size:26px}
+.spacer{flex:1}
+.err{color:var(--love);font-size:14px;min-height:20px;margin:4px 4px 10px}
+.who-grid{display:grid;gap:12px;margin-top:8px}
+.who-btn{height:78px;border-radius:20px;background:var(--paper);border:1.5px solid var(--line);display:flex;align-items:center;gap:16px;padding:0 20px;font-family:var(--serif);font-size:24px;transition:border-color .2s, transform .15s}
+.who-btn:active{transform:scale(.98)}
+.who-btn:hover{border-color:var(--ink)}
+.avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:var(--sans);font-weight:600;font-size:17px;color:#fff;flex:none}
+.av-a{background:var(--ink)} .av-b{background:var(--love)}
+.code-card{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:26px 22px;text-align:center;margin:6px 0 18px;box-shadow:var(--shadow)}
+.code-card .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.code-card .v{font-family:var(--serif);font-size:42px;letter-spacing:.2em;margin:8px 0 4px;padding-left:.2em}
+.code-card .l{font-size:13px;color:var(--muted);word-break:break-all}
+
+/* ---------- Main ---------- */
+header.top{display:flex;align-items:center;justify-content:space-between;padding:14px 18px 6px}
+.duo-title{display:flex;align-items:center;gap:10px;min-width:0}
+.duo-avs{display:flex}
+.duo-avs .avatar{width:32px;height:32px;font-size:13px;border:2px solid var(--bg)}
+.duo-avs .avatar + .avatar{margin-left:-9px}
+.duo-names{font-family:var(--serif);font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.duo-names i{color:var(--love);font-style:normal;margin:0 2px}
+.top-actions{display:flex;gap:6px;align-items:center}
+.icon-btn{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;position:relative;transition:background .2s}
+.icon-btn:hover{background:rgba(36,33,44,.05)}
+.icon-btn svg{width:22px;height:22px}
+.badge{position:absolute;top:3px;right:2px;min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:var(--love);color:#fff;font-size:11px;font-weight:600;display:grid;place-items:center;border:2px solid var(--bg)}
+.badge.pop{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{0%{transform:scale(.4)}100%{transform:scale(1)}}
+.sync-dot{width:7px;height:7px;border-radius:50%;background:#C9C2BA;position:absolute;bottom:8px;right:8px;opacity:0;transition:opacity .3s}
+.sync-dot.off{opacity:1;background:#E3A93B}
+
+.filters{padding:8px 18px 0}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);background:rgba(36,33,44,.05);border-radius:14px;padding:4px;position:relative}
+.seg button{height:38px;border-radius:11px;font-size:14px;font-weight:500;color:var(--ink2);display:flex;align-items:center;justify-content:center;gap:6px;position:relative;z-index:1;transition:color .25s}
+.seg button.on{color:var(--ink)}
+.seg .thumb{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/4);border-radius:11px;background:var(--paper);box-shadow:0 1px 3px rgba(36,33,44,.1);transition:transform .35s cubic-bezier(.3,1.2,.5,1)}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}
+.d-f{background:var(--fille)} .d-g{background:var(--garcon)} .d-m{background:var(--mixte)}
+.d-t{background:conic-gradient(var(--fille) 0 33%, var(--garcon) 0 66%, var(--mixte) 0)}
+.progress{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--muted);padding:12px 22px 0}
+.bar{height:3px;background:var(--line);border-radius:3px;margin:8px 18px 0;overflow:hidden}
+.bar > i{display:block;height:100%;width:0;background:var(--ink);border-radius:3px;transition:width .5s ease}
+
+.deck-wrap{flex:1;position:relative;margin:14px 18px 0;min-height:0}
+.card{position:absolute;inset:0;background:var(--paper);border-radius:var(--r-xl);box-shadow:var(--shadow-lg);display:flex;flex-direction:column;padding:22px 22px 20px;overflow:hidden;will-change:transform;touch-action:none;user-select:none;-webkit-user-select:none;transform-origin:50% 90%}
+.card.back1{transform:translateY(12px) scale(.955);box-shadow:var(--shadow);opacity:.95}
+.card.back2{transform:translateY(24px) scale(.91);box-shadow:none;opacity:.7}
+.card.anim{transition:transform .45s cubic-bezier(.2,.9,.3,1), opacity .45s}
+.card .wash{position:absolute;inset:0;pointer-events:none;opacity:.9}
+.card.g-f .wash{background:radial-gradient(120% 70% at 50% 0%, var(--fille-soft) 0%, rgba(255,255,255,0) 65%)}
+.card.g-g .wash{background:radial-gradient(120% 70% at 50% 0%, var(--garcon-soft) 0%, rgba(255,255,255,0) 65%)}
+.card.g-m .wash{background:radial-gradient(120% 70% at 50% 0%, var(--mixte-soft) 0%, rgba(255,255,255,0) 65%)}
+.card-top{display:flex;gap:6px;flex-wrap:wrap;position:relative}
+.pill{height:26px;padding:0 11px;border-radius:99px;font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.75);border:1px solid var(--line)}
+.pill.g-f{color:#B9566B} .pill.g-g{color:#3E78A6} .pill.g-m{color:#7659AD}
+.chip{height:26px;padding:0 10px;border-radius:99px;font-size:12px;font-weight:500;display:inline-flex;align-items:center;color:var(--ink2);background:rgba(36,33,44,.045)}
+.card-mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;padding:10px 0}
+.name{font-family:var(--serif);font-weight:400;letter-spacing:-.025em;line-height:1;margin:0;word-break:break-word}
+.alts{margin-top:14px;color:var(--muted);font-size:14px}
+.alts b{font-family:var(--serif);font-weight:400;color:var(--ink2);font-size:15px}
+.added{margin-top:14px;color:var(--muted);font-size:14px}
+.card-bot{position:relative}
+.spark{width:100%;height:54px;display:block}
+.spark-axis{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:4px;letter-spacing:.02em}
+.stat{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;padding-top:12px;border-top:1px solid var(--line2);font-size:13.5px;color:var(--ink2)}
+.stat b{font-weight:600;color:var(--ink)}
+.stamp{position:absolute;top:28px;padding:6px 14px;border:3px solid;border-radius:12px;font-weight:600;font-size:22px;letter-spacing:.06em;opacity:0;pointer-events:none;background:rgba(255,255,255,.85);z-index:3}
+.stamp.yes{left:22px;color:var(--love);transform:rotate(-12deg)}
+.stamp.no{right:22px;color:var(--no);transform:rotate(12deg)}
+.stamp.fav{left:50%;top:auto;bottom:120px;transform:translateX(-50%) rotate(-4deg);color:var(--gold);white-space:nowrap}
+
+.empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;gap:12px;border:1.5px dashed var(--line);border-radius:var(--r-xl)}
+.empty h3{font-family:var(--serif);font-weight:400;font-size:26px;margin:0;letter-spacing:-.01em}
+.empty p{color:var(--muted);margin:0 0 8px;line-height:1.5}
+.empty .btn{height:46px;padding:0 20px;font-size:15px}
+
+.actions{display:flex;justify-content:center;align-items:center;gap:16px;padding:18px 0 calc(18px + var(--safe-b))}
+.act{border-radius:50%;display:grid;place-items:center;background:var(--paper);box-shadow:var(--shadow);transition:transform .15s ease, box-shadow .2s}
+.act:active{transform:scale(.9)}
+.act svg{display:block}
+.act.small{width:46px;height:46px} .act.small svg{width:19px;height:19px}
+.act.big{width:66px;height:66px} .act.big svg{width:28px;height:28px}
+.act.mid{width:54px;height:54px} .act.mid svg{width:23px;height:23px}
+.act.no svg{color:var(--no)} .act.yes svg{color:var(--love)} .act.fav svg{color:var(--gold)} .act.undo svg{color:var(--muted)}
+.act[disabled]{opacity:.35;pointer-events:none}
+
+/* ---------- Sheets ---------- */
+.scrim{position:fixed;inset:0;background:rgba(28,25,34,.38);opacity:0;pointer-events:none;transition:opacity .3s;z-index:20}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-width:480px;margin:0 auto;background:var(--bg);border-radius:28px 28px 0 0;z-index:21;transform:translateY(105%);transition:transform .42s cubic-bezier(.2,.9,.3,1);display:flex;flex-direction:column;max-height:92dvh;padding-bottom:var(--safe-b)}
+.sheet.on{transform:none}
+.sheet .grab{width:40px;height:5px;border-radius:5px;background:var(--line);margin:10px auto 0}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;padding:14px 22px 10px}
+.sheet-head h2{font-family:var(--serif);font-weight:400;font-size:28px;margin:0;letter-spacing:-.02em}
+.sheet-head h2 small{font-family:var(--sans);font-size:15px;color:var(--muted);margin-left:6px}
+.sheet-body{overflow:auto;padding:4px 18px 22px;-webkit-overflow-scrolling:touch}
+.tabs{display:flex;gap:6px;padding:0 18px 12px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{height:34px;padding:0 14px;border-radius:99px;font-size:13.5px;font-weight:500;color:var(--ink2);background:var(--paper);border:1px solid var(--line);white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.who-progress{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}
+.who-progress div{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px 14px;font-size:13px;color:var(--muted)}
+.who-progress b{display:block;font-family:var(--serif);font-weight:400;font-size:22px;color:var(--ink);margin-bottom:2px}
+.mlist{display:flex;flex-direction:column;gap:8px}
+.mrow{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:14px 14px 14px 16px;display:flex;align-items:center;gap:14px;animation:rowIn .35s ease both}
+@keyframes rowIn{from{opacity:0;transform:translateY(6px)}}
+.mrow .nm{font-family:var(--serif);font-size:22px;letter-spacing:-.01em;line-height:1.1}
+.mrow .meta{font-size:12.5px;color:var(--muted);margin-top:3px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.mrow .grow{flex:1;min-width:0}
+.mrow .hearts{color:var(--gold);font-size:12px;font-weight:600}
+.star-btn{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#CFC8C0;transition:color .2s, transform .2s}
+.star-btn.on{color:var(--gold)}
+.star-btn:active{transform:scale(.85)}
+.more-btn{width:34px;height:40px;display:grid;place-items:center;color:var(--muted)}
+.m-empty{text-align:center;padding:40px 20px;color:var(--muted);line-height:1.6}
+.m-empty .big{font-family:var(--serif);font-size:24px;color:var(--ink);margin-bottom:6px}
+.sheet-foot{padding:10px 18px 16px;display:flex;gap:10px}
+.sheet-foot .btn{flex:1;height:48px;font-size:15px}
+
+.set-group{background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-bottom:14px}
+.set-row{display:flex;align-items:center;gap:14px;padding:15px 16px;width:100%;text-align:left;border-bottom:1px solid var(--line2);font-size:15px}
+.set-row:last-child{border-bottom:0}
+.set-row .t{flex:1}
+.set-row .t small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.set-row svg{width:20px;height:20px;color:var(--ink2);flex:none}
+.set-row.danger{color:var(--love)} .set-row.danger svg{color:var(--love)}
+.foot-note{font-size:12px;color:var(--muted);text-align:center;line-height:1.6;padding:6px 10px 0}
+
+.g-pick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 18px}
+.g-pick button{height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--paper);font-weight:500;display:flex;align-items:center;justify-content:center;gap:8px}
+.g-pick button.on{border-color:var(--ink);box-shadow:0 0 0 3px rgba(36,33,44,.06)}
+
+/* ---------- Match overlay ---------- */
+.match{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:28px;opacity:0;pointer-events:none;transition:opacity .35s}
+.match.on{opacity:1;pointer-events:auto}
+.match .bgm{position:absolute;inset:0;background:rgba(247,243,238,.82);backdrop-filter:blur(14px) saturate(1.1);-webkit-backdrop-filter:blur(14px) saturate(1.1)}
+.match canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.match-box{position:relative;text-align:center;max-width:380px;width:100%}
+.m-avs{position:relative;height:96px;display:flex;justify-content:center;align-items:center;margin-bottom:22px}
+.m-avs .avatar{width:78px;height:78px;font-size:28px;border:4px solid var(--bg);position:absolute;box-shadow:var(--shadow)}
+.m-avs .av-a{transform:translateX(-120px);opacity:0}
+.m-avs .av-b{transform:translateX(120px);opacity:0}
+.m-heart{position:absolute;z-index:2;width:44px;height:44px;border-radius:50%;background:var(--paper);display:grid;place-items:center;box-shadow:var(--shadow);transform:scale(0)}
+.m-heart svg{width:24px;height:24px;color:var(--love)}
+.match.on .av-a{animation:inA .6s .05s cubic-bezier(.2,1.3,.4,1) forwards}
+.match.on .av-b{animation:inB .6s .05s cubic-bezier(.2,1.3,.4,1) forwards}
+.match.on .m-heart{animation:heartIn .55s .45s cubic-bezier(.3,1.8,.5,1) forwards}
+@keyframes inA{to{transform:translateX(-30px);opacity:1}}
+@keyframes inB{to{transform:translateX(30px);opacity:1}}
+@keyframes heartIn{0%{transform:scale(0)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+.m-kicker{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--ink2);opacity:0;transform:translateY(8px)}
+.m-name{font-family:var(--serif);font-weight:400;letter-spacing:-.03em;line-height:1;margin:10px 0 14px;opacity:0;transform:translateY(14px) scale(.96)}
+.m-sub{color:var(--muted);font-size:15px;line-height:1.5;opacity:0}
+.match.on .m-kicker{animation:up .5s .55s ease forwards}
+.match.on .m-name{animation:up .7s .7s cubic-bezier(.2,1.1,.3,1) forwards}
+.match.on .m-sub{animation:up .5s .9s ease forwards}
+.match.on .m-btns{animation:up .5s 1.05s ease forwards}
+@keyframes up{to{opacity:1;transform:none}}
+.m-btns{display:flex;flex-direction:column;gap:10px;margin-top:30px;opacity:0;transform:translateY(8px)}
+.gold-tag{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:13px;font-weight:600;color:#B07E1D;background:#FBF1DC;border-radius:99px;padding:6px 12px}
+
+/* ---------- Toast ---------- */
+.toast{position:fixed;left:50%;bottom:calc(120px + var(--safe-b));transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-size:14px;font-weight:500;opacity:0;pointer-events:none;transition:all .35s cubic-bezier(.2,1,.3,1);z-index:50;max-width:calc(100vw - 40px);text-align:center;box-shadow:var(--shadow-lg)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (min-height:820px){ .card{padding:28px 26px 24px} }
+@media (prefers-reduced-motion:reduce){ *{animation-duration:.01s!important;transition-duration:.01s!important} }
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- Accueil -->
+  <section class="screen hidden" id="s-welcome">
+    <div class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" fill="#EE6A78"/></svg></span><span class="serif" style="font-size:19px;font-weight:400">Le Petit <i>Prénom</i></span></div>
+    <div class="ob-hero">
+      <h1 class="ob-title">Trouvez <em>le</em> prénom,<br>ensemble.</h1>
+      <p class="ob-sub">Chacun swipe de son côté. Quand vous aimez tous les deux le même prénom, c'est un match.</p>
+      <div class="ob-names"><span>Léon</span><span>Alma</span><span>Marceau</span><span>Iris</span><span>Sacha</span></div>
+    </div>
+    <div class="ob-actions">
+      <button class="btn btn-primary" data-go="s-create">Créer notre duo</button>
+      <button class="btn btn-ghost" data-go="s-join">J'ai un code</button>
+    </div>
+  </section>
+
+  <!-- Créer -->
+  <section class="screen hidden" id="s-create">
+    <button class="back" data-go="s-welcome">‹ Retour</button>
+    <h2 class="form-title">Qui cherche&nbsp;?</h2>
+    <p class="form-sub">Vos deux prénoms, pour savoir qui a aimé quoi.</p>
+    <div class="field"><label for="c-a">Ton prénom</label><input class="input" id="c-a" autocomplete="given-name" maxlength="24" placeholder="Damien"></div>
+    <div class="field"><label for="c-b">Son prénom</label><input class="input" id="c-b" maxlength="24" placeholder="Amélie"></div>
+    <div class="err" id="c-err"></div>
+    <div class="spacer"></div>
+    <button class="btn btn-primary" id="c-go">Créer le duo</button>
+  </section>
+
+  <!-- Duo créé -->
+  <section class="screen hidden" id="s-created">
+    <h2 class="form-title">Votre duo est prêt</h2>
+    <p class="form-sub">Envoie ce lien à <b id="cr-b"></b> : elle ou il n'aura qu'à l'ouvrir.</p>
+    <div class="code-card"><div class="k">Code du duo</div><div class="v" id="cr-code"></div><div class="l" id="cr-link"></div></div>
+    <button class="btn btn-soft" id="cr-share"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v13"/><path d="m7 8 5-5 5 5"/></svg>Envoyer le lien</button>
+    <div class="spacer"></div>
+    <button class="btn btn-primary" id="cr-go">Commencer à swiper</button>
+  </section>
+
+  <!-- Rejoindre -->
+  <section class="screen hidden" id="s-join">
+    <button class="back" data-go="s-welcome">‹ Retour</button>
+    <h2 class="form-title">Rejoindre un duo</h2>
+    <p class="form-sub">Entre le code à 6 caractères reçu.</p>
+    <input class="input code" id="j-code" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="••••••">
+    <div class="err" id="j-err"></div>
+    <div class="spacer"></div>
+    <button class="btn btn-primary" id="j-go">Continuer</button>
+  </section>
+
+  <!-- Qui es-tu -->
+  <section class="screen hidden" id="s-who">
+    <h2 class="form-title">Qui es-tu&nbsp;?</h2>
+    <p class="form-sub">Sur ce téléphone, tu swipes pour…</p>
+    <div class="who-grid" id="who-grid"></div>
+  </section>
+
+  <!-- App principale -->
+  <section class="hidden" id="s-main" style="display:flex;flex-direction:column;height:100%">
+    <header class="top">
+      <div class="duo-title">
+        <div class="duo-avs"><span class="avatar av-a" id="h-av-a"></span><span class="avatar av-b" id="h-av-b"></span></div>
+        <div class="duo-names" id="h-names"></div>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="b-add" aria-label="Ajouter un prénom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <button class="icon-btn" id="b-matches" aria-label="Nos matchs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg><span class="badge hidden" id="m-badge">0</span></button>
+        <button class="icon-btn" id="b-settings" aria-label="Réglages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg><span class="sync-dot" id="sync-dot"></span></button>
+      </div>
+    </header>
+    <div class="filters">
+      <div class="seg" id="seg">
+        <span class="thumb" id="seg-thumb"></span>
+        <button data-f="f"><span class="dot d-f"></span>Fille</button>
+        <button data-f="g"><span class="dot d-g"></span>Garçon</button>
+        <button data-f="m"><span class="dot d-m"></span>Mixte</button>
+        <button data-f="t"><span class="dot d-t"></span>Tout</button>
+      </div>
+    </div>
+    <div class="progress"><span id="p-left"></span><span id="p-right"></span></div>
+    <div class="bar"><i id="p-bar"></i></div>
+    <div class="deck-wrap" id="deck"></div>
+    <div class="actions">
+      <button class="act small undo" id="a-undo" aria-label="Annuler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
+      <button class="act big no" id="a-no" aria-label="Non"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <button class="act mid fav" id="a-fav" aria-label="Coup de cœur"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.6l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg></button>
+      <button class="act big yes" id="a-yes" aria-label="Oui"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5s-8-4.9-8-11.2A4.6 4.6 0 0 1 12 6.4a4.6 4.6 0 0 1 8 2.9c0 6.3-8 11.2-8 11.2Z"/></svg></button>
+      <span style="width:46px"></span>
+    </div>
+  </section>
+</div>
+
+<!-- Feuilles -->
+<div class="scrim" id="scrim"></div>
+
+<div class="sheet" id="sh-matches">
+  <div class="grab"></div>
+  <div class="sheet-head"><h2>Nos matchs<small id="m-count"></small></h2>
+    <button class="icon-btn" data-close aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="tabs" id="m-tabs">
+    <button class="tab on" data-mt="all">Tous</button>
+    <button class="tab" data-mt="short">★ Shortlist</button>
+    <button class="tab" data-mt="f"><span class="dot d-f"></span>Fille</button>
+    <button class="tab" data-mt="g"><span class="dot d-g"></span>Garçon</button>
+    <button class="tab" data-mt="m"><span class="dot d-m"></span>Mixte</button>
+    <button class="tab" data-sort>Récents</button>
+  </div>
+  <div class="sheet-body">
+    <div class="who-progress" id="m-progress"></div>
+    <div class="mlist" id="m-list"></div>
+  </div>
+  <div class="sheet-foot"><button class="btn btn-soft" id="m-share">Partager la liste</button></div>
+</div>
+
+<div class="sheet" id="sh-settings">
+  <div class="grab"></div>
+  <div class="sheet-head"><h2>Réglages</h2>
+    <button class="icon-btn" data-close aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="sheet-body">
+    <div class="set-group">
+      <button class="set-row" id="st-share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v13"/><path d="m7 8 5-5 5 5"/></svg><span class="t">Inviter dans le duo<small id="st-code"></small></span></button>
+      <button class="set-row" id="st-who"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="t">Changer de personne<small id="st-me"></small></span></button>
+    </div>
+    <div class="set-group">
+      <button class="set-row" id="st-reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span class="t">Revoir mes « non »<small>Redonne une chance aux prénoms refusés</small></span></button>
+      <button class="set-row" id="st-add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span class="t">Ajouter un prénom<small>Il apparaîtra aussi chez l'autre</small></span></button>
+    </div>
+    <div class="set-group">
+      <button class="set-row danger" id="st-leave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17-5-5 5-5"/><path d="M5 12h11"/></svg><span class="t">Quitter le duo sur cet appareil<small>Rien n'est effacé, le code suffit pour revenir</small></span></button>
+    </div>
+    <p class="foot-note">Prénoms et statistiques : fichier des prénoms de l'Insee (naissances en France, 1900–2025).<br>Les « oui » de l'autre restent secrets tant que vous ne matchez pas.</p>
+  </div>
+</div>
+
+<div class="sheet" id="sh-add">
+  <div class="grab"></div>
+  <div class="sheet-head"><h2>Ajouter un prénom</h2>
+    <button class="icon-btn" data-close aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="sheet-body">
+    <p class="form-sub" style="margin-bottom:18px">Une idée qui n'est pas dans la liste&nbsp;? Ajoute-la : tu dis oui automatiquement, et elle arrive en tête du paquet de l'autre.</p>
+    <input class="input" id="ad-name" maxlength="30" placeholder="Prénom" autocomplete="off" style="margin-bottom:12px">
+    <div class="g-pick" id="ad-g">
+      <button data-g="f"><span class="dot d-f"></span>Fille</button>
+      <button data-g="g"><span class="dot d-g"></span>Garçon</button>
+      <button data-g="m" class="on"><span class="dot d-m"></span>Mixte</button>
+    </div>
+    <button class="btn btn-primary" style="width:100%" id="ad-go">Ajouter</button>
+  </div>
+</div>
+
+<div class="sheet" id="sh-row">
+  <div class="grab"></div>
+  <div class="sheet-head"><h2 id="rw-name"></h2>
+    <button class="icon-btn" data-close aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="sheet-body">
+    <div id="rw-info" style="margin-bottom:16px"></div>
+    <button class="btn btn-ghost" style="width:100%;color:var(--love)" id="rw-remove">Retirer mon « oui »</button>
+    <p class="foot-note" style="margin-top:8px">Le prénom quittera vos matchs.</p>
+  </div>
+</div>
+
+<!-- Match -->
+<div class="match" id="match">
+  <div class="bgm"></div>
+  <canvas id="confetti"></canvas>
+  <div class="match-box">
+    <div class="m-avs"><span class="avatar av-a" id="mt-a"></span><span class="m-heart"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5s-8-4.9-8-11.2A4.6 4.6 0 0 1 12 6.4a4.6 4.6 0 0 1 8 2.9c0 6.3-8 11.2-8 11.2Z"/></svg></span><span class="avatar av-b" id="mt-b"></span></div>
+    <div class="m-kicker">C'est un match&nbsp;!</div>
+    <h2 class="m-name" id="mt-name"></h2>
+    <div class="m-sub" id="mt-sub"></div>
+    <div class="m-btns">
+      <button class="btn btn-primary" id="mt-continue">Continuer</button>
+      <button class="btn btn-ghost" id="mt-see">Voir nos matchs</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+"use strict";
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmt = (n) => n.toLocaleString("fr-FR");
+const norm = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
+const GLABEL = { f: "Fille", g: "Garçon", m: "Mixte" };
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+  del(k) { try { localStorage.removeItem(k); } catch {} },
+};
+
+// ---------- État ----------
+let NAMES = [];            // [n, g, alts, y2025, spark, pop, peak, tags, rank]
+let BYNAME = new Map();
+let session = store.get("pad_session", null); // {code, who}
+let duo = null;            // {code, a, b}
+let seq = 0;
+const votes = { a: new Map(), b: new Map() };
+const custom = new Map();  // name -> {g, by, ts}
+const stars = new Map();
+let matches = new Map();   // name -> ts
+let filter = store.get("pad_filter", "t");
+let queue = [];
+let undoStack = [];
+let outbox = [];
+let seenMatches = new Set();
+let firstSync = true;
+let pollTimer = null, online = true;
+let matchQueue = [];
+let mTab = "all", mSort = "recent";
+
+const me = () => session?.who;
+const other = () => (session?.who === "a" ? "b" : "a");
+const nameOf = (w) => (duo ? duo[w] : "");
+const initial = (s) => (s || "?").trim().charAt(0).toUpperCase();
+
+// ---------- API ----------
+async function api(path, body) {
+  const r = await fetch("/api/" + path, body ? { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) } : {});
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) { const e = new Error(j.error || "Erreur réseau"); e.status = r.status; throw e; }
+  return j;
+}
+
+// ---------- Navigation écrans ----------
+function show(id) {
+  $$(".app > section").forEach((s) => s.classList.toggle("hidden", s.id !== id));
+  const f = $("#" + id + " input");
+  if (f && id !== "s-main") setTimeout(() => f.focus(), 250);
+}
+$$("[data-go]").forEach((b) => b.addEventListener("click", () => show(b.dataset.go)));
+
+function toast(msg, ms = 2400) {
+  const t = $("#toast"); t.textContent = msg; t.classList.add("on");
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("on"), ms);
+}
+const buzz = (p) => { try { navigator.vibrate && navigator.vibrate(p); } catch {} };
+
+// ---------- Onboarding ----------
+$("#c-go").addEventListener("click", async () => {
+  const a = $("#c-a").value.trim(), b = $("#c-b").value.trim();
+  if (!a || !b) { $("#c-err").textContent = "Il nous faut vos deux prénoms."; return; }
+  const btn = $("#c-go"); btn.disabled = true; $("#c-err").textContent = "";
+  try {
+    const { code } = await api("duo", { a, b });
+    session = { code, who: "a" }; store.set("pad_session", session);
+    duo = { code, a, b };
+    $("#cr-b").textContent = b;
+    $("#cr-code").textContent = code;
+    $("#cr-link").textContent = inviteLink();
+    show("s-created");
+  } catch (e) { $("#c-err").textContent = "Impossible de créer le duo. " + e.message; }
+  btn.disabled = false;
+});
+$("#cr-share").addEventListener("click", shareInvite);
+$("#cr-go").addEventListener("click", startMain);
+
+const jcode = $("#j-code");
+jcode.addEventListener("input", () => { jcode.value = jcode.value.toUpperCase().replace(/[^A-Z0-9]/g, ""); });
+jcode.addEventListener("keydown", (e) => { if (e.key === "Enter") $("#j-go").click(); });
+$("#j-go").addEventListener("click", () => joinCode(jcode.value));
+
+async function joinCode(code) {
+  code = (code || "").toUpperCase();
+  if (code.length < 4) { $("#j-err").textContent = "Le code fait 6 caractères."; return; }
+  $("#j-err").textContent = "";
+  try {
+    const st = await api("duo/" + code + "?since=999999999");
+    duo = { code, a: st.a, b: st.b };
+    renderWho();
+    show("s-who");
+  } catch (e) {
+    show("s-join"); jcode.value = code;
+    $("#j-err").textContent = e.status === 404 ? "Ce code ne correspond à aucun duo." : "Connexion impossible, réessaie.";
+  }
+}
+function renderWho() {
+  $("#who-grid").innerHTML = ["a", "b"].map((w) =>
+    `<button class="who-btn" data-w="${w}"><span class="avatar av-${w}">${esc(initial(duo[w]))}</span>${esc(duo[w])}</button>`).join("");
+  $$("#who-grid .who-btn").forEach((b) => b.addEventListener("click", () => {
+    session = { code: duo.code, who: b.dataset.w }; store.set("pad_session", session);
+    startMain();
+  }));
+}
+function inviteLink() { return location.origin + "/?c=" + (duo?.code || session?.code); }
+async function shareInvite() {
+  const url = inviteLink();
+  const text = `On cherche un prénom ensemble ? Rejoins notre duo sur Le Petit Prénom 💛`;
+  if (navigator.share) { try { await navigator.share({ title: "Le Petit Prénom", text, url }); return; } catch (e) { if (e.name === "AbortError") return; } }
+  try { await navigator.clipboard.writeText(url); toast("Lien copié"); } catch { prompt("Copie ce lien :", url); }
+}
+$$("[data-close]").forEach((b) => b.addEventListener("click", closeSheets));
+
+// ---------- Données prénoms ----------
+async function loadNames() {
+  if (NAMES.length) return;
+  const r = await fetch("/names.json");
+  NAMES = await r.json();
+  NAMES.forEach((x, i) => { x.i = i; BYNAME.set(x[0], x); });
+}
+function allNames() {
+  const list = NAMES.slice();
+  for (const [n, c] of custom) if (!BYNAME.has(n)) list.push(customEntry(n, c));
+  return list;
+}
+function customEntry(n, c) { return [n, c.g, [], 0, null, 0, 0, [], 0, { custom: true, by: c.by }]; }
+function entry(n) { if (BYNAME.has(n)) return BYNAME.get(n); const c = custom.get(n); return c ? customEntry(n, c) : [n, "m", [], 0, null, 0, 0, [], 0]; }
+const inFilter = (x) => filter === "t" || x[1] === filter;
+
+// Ordre du paquet : par paliers de popularité, mélangés de façon stable pour chaque personne
+function rng(seed) { let s = 0; for (const c of seed) s = (s * 31 + c.charCodeAt(0)) >>> 0; return () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+let ORDER = null;
+function buildOrder() {
+  const r = rng(session.code + session.who);
+  const idx = NAMES.map((_, i) => i);
+  const TIER = 220;
+  ORDER = new Map();
+  let k = 0;
+  for (let t = 0; t < idx.length; t += TIER) {
+    const chunk = idx.slice(t, t + TIER);
+    for (let i = chunk.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [chunk[i], chunk[j]] = [chunk[j], chunk[i]]; }
+    for (const i of chunk) ORDER.set(NAMES[i][0], k++);
+  }
+}
+const voted = (w, n) => votes[w].has(n) && votes[w].get(n) !== null;
+
+function pickNext(exclude) {
+  const mine = votes[me()], theirs = votes[other()];
+  // 1) prénoms ajoutés à la main, pas encore vus
+  for (const [n, c] of custom) {
+    if (!voted(me(), n) && !exclude.has(n) && (filter === "t" || c.g === filter)) return n;
+  }
+  // 2) de temps en temps, un prénom que l'autre a aimé (sans le dire) pour accélérer les matchs
+  if (Math.random() < 0.3) {
+    const cands = [];
+    for (const [n, v] of theirs) if (v > 0 && !voted(me(), n) && !exclude.has(n) && inFilter(entry(n))) cands.push(n);
+    if (cands.length) { cands.sort((x, y) => (ORDER.get(x) ?? 1e9) - (ORDER.get(y) ?? 1e9)); return cands[Math.floor(Math.random() * Math.min(cands.length, 12))]; }
+  }
+  // 3) ordre normal
+  let best = null, bk = Infinity;
+  for (const x of NAMES) {
+    const n = x[0];
+    if (!inFilter(x) || exclude.has(n) || (mine.has(n) && mine.get(n) !== null)) continue;
+    const k = ORDER.get(n);
+    if (k < bk) { bk = k; best = n; }
+  }
+  return best;
+}
+function fillQueue() {
+  queue = queue.filter((n) => !voted(me(), n) && inFilter(entry(n)));
+  const ex = new Set(queue);
+  while (queue.length < 3) { const n = pickNext(ex); if (!n) break; queue.push(n); ex.add(n); }
+}
+
+// ---------- Rendu des cartes ----------
+function sparkSVG(vals, g) {
+  if (!vals) return "";
+  const max = Math.max(...vals, 1), W = 300, H = 54, n = vals.length;
+  const pts = vals.map((v, i) => [i * (W / (n - 1)), H - 4 - (v / max) * (H - 10)]);
+  let d = `M${pts[0][0]},${pts[0][1]}`;
+  for (let i = 1; i < pts.length; i++) {
+    const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], cx = (x0 + x1) / 2;
+    d += ` C${cx},${y0} ${cx},${y1} ${x1},${y1}`;
+  }
+  const col = g === "f" ? "var(--fille)" : g === "g" ? "var(--garcon)" : "var(--mixte)";
+  const id = "sg" + Math.random().toString(36).slice(2, 8);
+  const last = pts[pts.length - 1];
+  return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+    <defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".28"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>
+    <path d="${d} L${W},${H} L0,${H} Z" fill="url(#${id})"/>
+    <path d="${d}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+    <circle cx="${last[0] - 3}" cy="${last[1]}" r="3.5" fill="${col}"/></svg>`;
+}
+function nameSize(n) { const l = n.length; return l <= 5 ? 74 : l <= 7 ? 64 : l <= 9 ? 54 : l <= 11 ? 46 : l <= 14 ? 38 : 32; }
+function cardHTML(n) {
+  const x = entry(n);
+  const [name, g, alts, y, spark, , peak, tags, rank, extra] = x;
+  const isCustom = extra?.custom || (!BYNAME.has(n));
+  const tagHTML = tags.map((t) => `<span class="chip">${t === "top 50" ? "Top 50" : t === "en vogue" ? "En vogue" : "Rétro"}</span>`).join("");
+  let bottom;
+  if (isCustom) {
+    const by = custom.get(n)?.by;
+    bottom = `<div class="stat"><span>Ajouté par <b>${esc(nameOf(by) || "vous")}</b></span><span>✨</span></div>`;
+  } else {
+    const left = y > 0 ? `<span><b>${fmt(y)}</b> naissance${y > 1 ? "s" : ""} en 2025</span>` : `<span>Très rare aujourd'hui</span>`;
+    const right = rank ? `<span>${rank}<sup>e</sup> en 2025</span>` : `<span>Pic vers ${peak < 1950 ? "1950" : peak}</span>`;
+    bottom = `${sparkSVG(spark, g)}<div class="spark-axis"><span>1950</span><span>1985</span><span>2025</span></div><div class="stat">${left}${right}</div>`;
+  }
+  const altsHTML = alts && alts.length ? `<div class="alts">Aussi : ${alts.map((a) => `<b>${esc(a)}</b>`).join(", ")}</div>` : "";
+  return `<div class="wash"></div>
+    <div class="stamp yes">OUI</div><div class="stamp no">NON</div><div class="stamp fav">★ COUP DE CŒUR</div>
+    <div class="card-top"><span class="pill g-${g}"><span class="dot d-${g}"></span>${GLABEL[g]}</span>${tagHTML}</div>
+    <div class="card-mid"><h2 class="name" style="font-size:${nameSize(name)}px">${esc(name)}</h2>${altsHTML}</div>
+    <div class="card-bot">${bottom}</div>`;
+}
+function renderDeck() {
+  fillQueue();
+  const deck = $("#deck");
+  deck.innerHTML = "";
+  if (!queue.length) {
+    const total = allNames().filter(inFilter).length;
+    deck.innerHTML = `<div class="empty"><h3>Vous avez tout vu&nbsp;!</h3><p>${fmt(total)} prénoms ${filter === "t" ? "" : "dans cette catégorie "}sont passés sous tes yeux. Change de catégorie, ajoute une idée, ou redonne une chance à tes « non ».</p>
+      <button class="btn btn-soft" id="e-reset">Revoir mes « non »</button><button class="btn btn-ghost" id="e-add">Ajouter un prénom</button></div>`;
+    $("#e-reset").onclick = resetNo; $("#e-add").onclick = () => openSheet("sh-add");
+  }
+  queue.slice(0, 3).reverse().forEach((n, ri, arr) => {
+    const depth = arr.length - 1 - ri;
+    const c = document.createElement("div");
+    c.className = `card g-${entry(n)[1]}` + (depth === 1 ? " back1" : depth === 2 ? " back2" : "");
+    c.dataset.name = n;
+    c.innerHTML = cardHTML(n);
+    deck.appendChild(c);
+    if (depth === 0) bindDrag(c);
+  });
+  $("#a-undo").disabled = !undoStack.length;
+  ["#a-no", "#a-yes", "#a-fav"].forEach((s) => ($(s).disabled = !queue.length));
+  renderProgress();
+}
+function renderProgress() {
+  const list = allNames().filter(inFilter);
+  const seen = list.filter((x) => voted(me(), x[0])).length;
+  $("#p-left").textContent = `${fmt(seen)} vu${seen > 1 ? "s" : ""}`;
+  const partnerIdle = duo && duo[other()] && votes[other()].size === 0;
+  const pr = $("#p-right");
+  if (partnerIdle) { pr.innerHTML = `<a href="#" style="color:var(--love);font-weight:600;text-decoration:none">Inviter ${esc(duo[other()])} →</a>`; pr.firstChild.onclick = (e) => { e.preventDefault(); shareInvite(); }; }
+  else pr.textContent = `${fmt(list.length - seen)} restant${list.length - seen > 1 ? "s" : ""}`;
+  $("#p-bar").style.width = (list.length ? (seen / list.length) * 100 : 0) + "%";
+}
+
+// ---------- Swipe ----------
+function bindDrag(card) {
+  let sx = 0, sy = 0, dx = 0, dy = 0, drag = false, t0 = 0, id = null;
+  const stY = $(".stamp.yes", card), stN = $(".stamp.no", card), stF = $(".stamp.fav", card);
+  card.addEventListener("pointerdown", (e) => {
+    if (e.button && e.button !== 0) return;
+    drag = true; id = e.pointerId; sx = e.clientX; sy = e.clientY; dx = dy = 0; t0 = performance.now();
+    card.setPointerCapture(id); card.classList.remove("anim");
+  });
+  card.addEventListener("pointermove", (e) => {
+    if (!drag || e.pointerId !== id) return;
+    dx = e.clientX - sx; dy = e.clientY - sy;
+    card.style.transform = `translate(${dx}px, ${dy}px) rotate(${dx / 18}deg)`;
+    const up = -dy > 60 && Math.abs(dx) < Math.abs(dy);
+    stY.style.opacity = !up ? Math.max(0, Math.min(1, dx / 90)) : 0;
+    stN.style.opacity = !up ? Math.max(0, Math.min(1, -dx / 90)) : 0;
+    stF.style.opacity = up ? Math.min(1, (-dy - 60) / 70) : 0;
+    const nb = card.previousElementSibling;
+    if (nb) { const p = Math.min(1, Math.hypot(dx, dy) / 160); nb.style.transform = `translateY(${12 - 12 * p}px) scale(${0.955 + 0.045 * p})`; }
+  });
+  const end = (e) => {
+    if (!drag || e.pointerId !== id) return;
+    drag = false;
+    const dt = Math.max(1, performance.now() - t0), vx = dx / dt, vy = dy / dt;
+    if (-dy > 110 && Math.abs(dx) < Math.abs(dy) || vy < -0.9) return decide(2, card, dx, dy);
+    if (dx > 100 || vx > 0.6) return decide(1, card, dx, dy);
+    if (dx < -100 || vx < -0.6) return decide(0, card, dx, dy);
+    card.classList.add("anim"); card.style.transform = "";
+    [stY, stN, stF].forEach((s) => (s.style.opacity = 0));
+    const nb = card.previousElementSibling; if (nb) nb.style.transform = "";
+  };
+  card.addEventListener("pointerup", end);
+  card.addEventListener("pointercancel", end);
+}
+let busy = false;
+function decide(v, card, dx = 0, dy = 0) {
+  if (busy) return;
+  const n = queue[0]; if (!n) return;
+  busy = true;
+  card = card || $("#deck .card:last-child");
+  if (card) {
+    const s = card.querySelector(v === 1 ? ".stamp.yes" : v === 0 ? ".stamp.no" : ".stamp.fav"); if (s) s.style.opacity = 1;
+    card.classList.add("anim");
+    const W = window.innerWidth;
+    const tx = v === 1 ? W * 1.1 : v === 0 ? -W * 1.1 : dx;
+    const ty = v === 2 ? -window.innerHeight : dy + 40;
+    card.style.transform = `translate(${tx}px, ${ty}px) rotate(${v === 2 ? 0 : (v === 1 ? 1 : -1) * 22}deg)`;
+    card.style.opacity = v === 2 ? 0 : 1;
+    const nb = card.previousElementSibling; if (nb) { nb.classList.add("anim"); nb.classList.remove("back1"); nb.style.transform = ""; }
+  }
+  buzz(v === 2 ? [12, 40, 12] : 8);
+  undoStack.push([n, votes[me()].has(n) ? votes[me()].get(n) : null]);
+  if (undoStack.length > 50) undoStack.shift();
+  setVote(me(), n, v);
+  queue.shift();
+  sendVote(n, v);
+  const isMatch = v > 0 && (votes[other()].get(n) || 0) > 0;
+  setTimeout(() => {
+    busy = false; renderDeck();
+    if (isMatch && !seenMatches.has(n)) { matches.set(n, Date.now()); markSeen(n); renderBadge(true); celebrate(n); }
+  }, 260);
+}
+function undo() {
+  const h = undoStack.pop(); if (!h) return;
+  const [n, prev] = h;
+  setVote(me(), n, prev);
+  if (!(prev > 0 && (votes[other()].get(n) || 0) > 0) && matches.has(n)) { matches.delete(n); seenMatches.delete(n); store.set("pad_seen_" + session.code + session.who, [...seenMatches]); }
+  queue.unshift(n);
+  sendVote(n, prev);
+  buzz(6); renderDeck(); renderBadge();
+}
+$("#a-no").addEventListener("click", () => decide(0));
+$("#a-yes").addEventListener("click", () => decide(1));
+$("#a-fav").addEventListener("click", () => decide(2));
+$("#a-undo").addEventListener("click", undo);
+document.addEventListener("keydown", (e) => {
+  if ($("#s-main").classList.contains("hidden") || document.querySelector(".sheet.on") || $("#match").classList.contains("on") || e.target.tagName === "INPUT") return;
+  if (e.key === "ArrowRight") decide(1);
+  else if (e.key === "ArrowLeft") decide(0);
+  else if (e.key === "ArrowUp") decide(2);
+  else if (e.key === "Backspace" || e.key === "z") undo();
+});
+
+function setVote(w, n, v) { votes[w].set(n, v); }
+
+// ---------- Synchro ----------
+function sendVote(n, v) {
+  outbox.push([n, v]); store.set("pad_outbox_" + session.code + session.who, outbox);
+  flush();
+}
+let flushing = false;
+async function flush() {
+  if (flushing || !outbox.length) return;
+  flushing = true;
+  const batch = outbox.slice(0, 100);
+  try {
+    const r = await api(`duo/${session.code}/vote`, { who: me(), items: batch });
+    outbox = outbox.slice(batch.length); store.set("pad_outbox_" + session.code + session.who, outbox);
+    setOnline(true);
+    for (const n of r.newMatches || []) if (!matches.has(n)) { matches.set(n, Date.now()); }
+    renderBadge();
+  } catch { setOnline(false); }
+  flushing = false;
+  if (outbox.length && online) setTimeout(flush, 300);
+}
+function setOnline(v) { online = v; $("#sync-dot").classList.toggle("off", !v); }
+
+async function sync() {
+  if (!session) return;
+  try {
+    const st = await api(`duo/${session.code}?since=${seq}`);
+    setOnline(true);
+    duo = { code: st.code, a: st.a, b: st.b };
+    for (const [w, n, v] of st.votes) {
+      // on ne laisse pas le serveur écraser un vote local pas encore envoyé
+      if (w === me() && outbox.some((o) => o[0] === n)) continue;
+      votes[w].set(n, v);
+    }
+    for (const [n, g, by, ts] of st.custom) custom.set(n, { g, by, ts });
+    for (const [n, on] of st.stars) stars.set(n, !!on);
+    const fresh = [];
+    const server = new Map(st.matches);
+    // garde les matchs locaux en attente d'envoi
+    for (const [n, ts] of matches) if (!server.has(n) && outbox.some((o) => o[0] === n) && (votes[me()].get(n) || 0) > 0) server.set(n, ts);
+    for (const [n] of server) if (!seenMatches.has(n)) fresh.push(n);
+    matches = server;
+    seq = st.seq;
+    if (firstSync) {
+      firstSync = false;
+      fresh.forEach(markSeen);
+      if (fresh.length) toast(fresh.length === 1 ? `Nouveau match : ${fresh[0]} 💛` : `${fresh.length} nouveaux matchs 💛`);
+    } else if (fresh.length) {
+      fresh.forEach(markSeen);
+      matchQueue.push(...fresh);
+      if (!$("#match").classList.contains("on")) nextQueued();
+    }
+    renderHeader(); renderBadge(fresh.length > 0);
+    if (!$("#deck").children.length || queue.length < 3 || st.custom.length) renderDeck(); else renderProgress();
+    if ($("#sh-matches").classList.contains("on")) renderMatches();
+    if (outbox.length) flush();
+  } catch (e) {
+    setOnline(false);
+    if (e.status === 404) { toast("Ce duo n'existe plus."); leave(); }
+  }
+}
+function startPolling() {
+  clearInterval(pollTimer);
+  pollTimer = setInterval(() => { if (document.visibilityState === "visible") sync(); }, 4000);
+}
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && session) sync(); });
+window.addEventListener("online", () => { flush(); sync(); });
+
+function markSeen(n) { seenMatches.add(n); store.set("pad_seen_" + session.code + session.who, [...seenMatches]); }
+
+// ---------- Démarrage ----------
+async function startMain() {
+  show("s-main");
+  $("#deck").innerHTML = `<div class="empty" style="border:0"><p>Chargement des prénoms…</p></div>`;
+  try { await loadNames(); } catch { toast("Impossible de charger la liste des prénoms."); return; }
+  seenMatches = new Set(store.get("pad_seen_" + session.code + session.who, []));
+  outbox = store.get("pad_outbox_" + session.code + session.who, []);
+  for (const [n, v] of outbox) votes[me()].set(n, v);
+  buildOrder();
+  firstSync = true; // le premier chargement ne rejoue pas d'animations en rafale
+  setFilter(filter, true);
+  await sync();
+  renderHeader(); renderDeck();
+  startPolling();
+  if (undoStack.length === 0 && !store.get("pad_tip", false)) { store.set("pad_tip", true); setTimeout(() => toast("Glisse à droite pour oui, à gauche pour non, vers le haut pour un coup de cœur", 4200), 600); }
+}
+function renderHeader() {
+  if (!duo) return;
+  $("#h-av-a").textContent = initial(duo.a); $("#h-av-b").textContent = initial(duo.b);
+  $("#h-names").innerHTML = `${esc(duo.a)} <i>&</i> ${esc(duo.b)}`;
+  $("#st-code").textContent = "Code " + duo.code;
+  $("#st-me").textContent = "Tu swipes pour " + nameOf(me());
+}
+function renderBadge(bump) {
+  const b = $("#m-badge"); const n = matches.size;
+  b.textContent = n; b.classList.toggle("hidden", !n);
+  if (bump) { b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); }
+}
+
+// ---------- Filtres ----------
+const FORDER = ["f", "g", "m", "t"];
+function setFilter(f, silent) {
+  filter = f; store.set("pad_filter", f);
+  $$("#seg button").forEach((b) => b.classList.toggle("on", b.dataset.f === f));
+  $("#seg-thumb").style.transform = `translateX(${FORDER.indexOf(f) * 100}%)`;
+  if (!silent) { queue = []; renderDeck(); }
+}
+$$("#seg button").forEach((b) => b.addEventListener("click", () => { if (b.dataset.f !== filter) { buzz(5); setFilter(b.dataset.f); } }));
+
+// ---------- Feuilles ----------
+function openSheet(id) {
+  closeSheets(true);
+  $("#scrim").classList.add("on"); $("#" + id).classList.add("on");
+  if (id === "sh-matches") renderMatches();
+  if (id === "sh-add") setTimeout(() => $("#ad-name").focus(), 300);
+}
+function closeSheets(keepScrim) {
+  $$(".sheet.on").forEach((s) => s.classList.remove("on"));
+  if (keepScrim !== true) $("#scrim").classList.remove("on");
+}
+$("#scrim").addEventListener("click", closeSheets);
+$("#b-matches").addEventListener("click", () => openSheet("sh-matches"));
+$("#b-settings").addEventListener("click", () => openSheet("sh-settings"));
+$("#b-add").addEventListener("click", () => openSheet("sh-add"));
+$("#st-add").addEventListener("click", () => openSheet("sh-add"));
+$("#st-share").addEventListener("click", shareInvite);
+$("#st-who").addEventListener("click", () => { closeSheets(); clearInterval(pollTimer); renderWho(); show("s-who"); resetLocal(); });
+$("#st-reset").addEventListener("click", () => { closeSheets(); resetNo(); });
+$("#st-leave").addEventListener("click", () => { if (confirm("Quitter ce duo sur cet appareil ? Tu pourras revenir avec le code " + session.code + ".")) leave(); });
+
+// Glisser une feuille vers le bas pour la fermer
+$$(".sheet").forEach((sh) => {
+  let y0 = null, dy = 0;
+  const head = [$(".grab", sh), $(".sheet-head", sh)];
+  head.forEach((h) => {
+    h.addEventListener("pointerdown", (e) => { if (e.target.closest("button")) return; y0 = e.clientY; dy = 0; sh.style.transition = "none"; h.setPointerCapture(e.pointerId); });
+    h.addEventListener("pointermove", (e) => { if (y0 == null) return; dy = Math.max(0, e.clientY - y0); sh.style.transform = `translateY(${dy}px)`; });
+    const up = () => { if (y0 == null) return; y0 = null; sh.style.transition = ""; sh.style.transform = ""; if (dy > 90) closeSheets(); };
+    h.addEventListener("pointerup", up); h.addEventListener("pointercancel", up);
+  });
+});
+
+async function resetNo() {
+  try {
+    const r = await api(`duo/${session.code}/reset`, { who: me() });
+    for (const [n, v] of votes[me()]) if (v === 0) votes[me()].set(n, null);
+    undoStack = []; queue = []; renderDeck();
+    toast(r.count ? `${fmt(r.count)} prénom${r.count > 1 ? "s" : ""} de retour dans ton paquet` : "Tu n'avais encore rien refusé");
+  } catch { toast("Pas de connexion, réessaie."); }
+}
+function resetLocal() {
+  votes.a.clear(); votes.b.clear(); custom.clear(); stars.clear(); matches = new Map();
+  seq = 0; queue = []; undoStack = []; firstSync = true;
+}
+function leave() {
+  clearInterval(pollTimer);
+  store.del("pad_session"); session = null; resetLocal(); duo = null;
+  closeSheets(); show("s-welcome");
+}
+
+// ---------- Ajouter un prénom ----------
+let addG = "m";
+$$("#ad-g button").forEach((b) => b.addEventListener("click", () => { addG = b.dataset.g; $$("#ad-g button").forEach((x) => x.classList.toggle("on", x === b)); }));
+$("#ad-name").addEventListener("keydown", (e) => { if (e.key === "Enter") $("#ad-go").click(); });
+$("#ad-name").addEventListener("input", () => {
+  const v = norm($("#ad-name").value);
+  const hit = NAMES.find((x) => norm(x[0]) === v);
+  if (hit) { addG = hit[1]; $$("#ad-g button").forEach((x) => x.classList.toggle("on", x.dataset.g === addG)); }
+});
+$("#ad-go").addEventListener("click", async () => {
+  let n = $("#ad-name").value.trim().replace(/\s+/g, " ");
+  if (!n) return;
+  n = n.split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join("-");
+  const existing = NAMES.find((x) => norm(x[0]) === norm(n));
+  if (existing) n = existing[0];
+  const easter = /b(ou|u)lbiz/.test(norm(n));
+  try {
+    if (!existing) { await api(`duo/${session.code}/custom`, { who: me(), n, g: addG }); custom.set(n, { g: addG, by: me(), ts: Date.now() }); }
+    $("#ad-name").value = ""; closeSheets();
+    if (!voted(me(), n) || votes[me()].get(n) === 0) {
+      setVote(me(), n, 1); sendVote(n, 1);
+      queue = queue.filter((q) => q !== n);
+      if ((votes[other()].get(n) || 0) > 0 && !seenMatches.has(n)) { matches.set(n, Date.now()); markSeen(n); renderBadge(true); celebrate(n); }
+    }
+    renderDeck();
+    toast(easter ? "Choix audacieux. Très audacieux. 🌱" : existing ? `${n} était déjà dans la liste : c'est noté comme un oui` : `${n} ajouté, c'est un oui de ta part`);
+  } catch { toast("Pas de connexion, réessaie."); }
+});
+
+// ---------- Matchs ----------
+$$("#m-tabs .tab[data-mt]").forEach((t) => t.addEventListener("click", () => { mTab = t.dataset.mt; $$("#m-tabs .tab[data-mt]").forEach((x) => x.classList.toggle("on", x === t)); renderMatches(); }));
+$("#m-tabs [data-sort]").addEventListener("click", (e) => { mSort = mSort === "recent" ? "az" : mSort === "az" ? "love" : "recent"; e.currentTarget.textContent = { recent: "Récents", az: "A → Z", love: "Coups de cœur" }[mSort]; renderMatches(); });
+function matchList() {
+  let list = [...matches].map(([n, ts]) => ({ n, ts, x: entry(n), va: votes.a.get(n) || 0, vb: votes.b.get(n) || 0, star: !!stars.get(n) }));
+  if (mTab === "short") list = list.filter((m) => m.star);
+  else if (mTab !== "all") list = list.filter((m) => m.x[1] === mTab);
+  if (mSort === "az") list.sort((a, b) => a.n.localeCompare(b.n, "fr"));
+  else if (mSort === "love") list.sort((a, b) => (b.va + b.vb) - (a.va + a.vb) || b.ts - a.ts);
+  else list.sort((a, b) => b.ts - a.ts);
+  return list;
+}
+function renderMatches() {
+  $("#m-count").textContent = matches.size ? `(${matches.size})` : "";
+  const seen = (w) => [...votes[w].values()].filter((v) => v !== null).length;
+  $("#m-progress").innerHTML = duo ? ["a", "b"].map((w) => { const k = seen(w); return `<div><b>${fmt(k)}</b>prénom${k > 1 ? "s" : ""} vu${k > 1 ? "s" : ""} par ${esc(duo[w])}</div>`; }).join("") : "";
+  const list = matchList();
+  const el = $("#m-list");
+  if (!list.length) {
+    el.innerHTML = matches.size
+      ? `<div class="m-empty">Rien dans cette catégorie pour l'instant.</div>`
+      : `<div class="m-empty"><div class="big">Pas encore de match</div>Dès que vous aimerez tous les deux le même prénom, il arrivera ici.</div>`;
+    return;
+  }
+  const d = (ts) => new Date(ts).toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
+  el.innerHTML = list.map((m, i) => {
+    const loves = (m.va === 2 ? 1 : 0) + (m.vb === 2 ? 1 : 0);
+    const loveTxt = loves === 2 ? `<span class="hearts">★★ double coup de cœur</span>` : loves === 1 ? `<span class="hearts">★ coup de cœur de ${esc(nameOf(m.va === 2 ? "a" : "b"))}</span>` : "";
+    return `<div class="mrow" style="animation-delay:${Math.min(i, 12) * 25}ms" data-n="${esc(m.n)}">
+      <span class="dot d-${m.x[1]}" style="width:10px;height:10px"></span>
+      <div class="grow"><div class="nm">${esc(m.n)}</div><div class="meta"><span>${GLABEL[m.x[1]]} · ${d(m.ts)}</span>${loveTxt}</div></div>
+      <button class="star-btn ${m.star ? "on" : ""}" data-star aria-label="Shortlist"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.6l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg></button>
+      <button class="more-btn" data-more aria-label="Options"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg></button>
+    </div>`;
+  }).join("");
+  $$(".mrow", el).forEach((row) => {
+    const n = row.dataset.n;
+    $("[data-star]", row).onclick = async (e) => {
+      const on = !stars.get(n); stars.set(n, on); e.currentTarget.classList.toggle("on", on); buzz(8);
+      try { await api(`duo/${session.code}/star`, { name: n, on }); } catch { toast("Pas de connexion"); }
+      if (mTab === "short") renderMatches();
+    };
+    $("[data-more]", row).onclick = () => openRow(n);
+  });
+}
+let rowName = null;
+function openRow(n) {
+  rowName = n;
+  const x = entry(n);
+  $("#rw-name").textContent = n;
+  const [, g, alts, y, , , peak, , rank] = x;
+  const bits = [`<span class="pill g-${g}"><span class="dot d-${g}"></span>${GLABEL[g]}</span>`];
+  let txt = BYNAME.has(n) ? `${y > 0 ? fmt(y) + " naissances en 2025" : "Très rare aujourd'hui"}${rank ? " · " + rank + "<sup>e</sup>" : ""} · pic vers ${peak}` : "Ajouté par vous";
+  if (alts?.length) txt += `<br>Aussi : ${alts.map(esc).join(", ")}`;
+  $("#rw-info").innerHTML = `<div style="display:flex;gap:8px;margin-bottom:10px">${bits.join("")}</div><div style="color:var(--ink2);font-size:14px;line-height:1.6">${txt}</div>${BYNAME.has(n) ? sparkSVG(x[4], g) : ""}`;
+  openSheet("sh-row");
+}
+$("#rw-remove").addEventListener("click", () => {
+  const n = rowName; if (!n) return;
+  setVote(me(), n, 0); matches.delete(n); sendVote(n, 0);
+  closeSheets(); renderBadge(); toast(`${n} retiré de vos matchs`);
+  setTimeout(() => openSheet("sh-matches"), 350);
+});
+$("#m-share").addEventListener("click", async () => {
+  const list = matchList();
+  if (!list.length) return toast("Pas encore de match à partager");
+  const short = list.filter((m) => m.star);
+  const text = `Nos prénoms préférés (${duo.a} & ${duo.b}) :\n` + (short.length ? `\n★ Shortlist : ${short.map((m) => m.n).join(", ")}\n` : "") + `\n${list.map((m) => m.n).join(", ")}`;
+  if (navigator.share) { try { await navigator.share({ title: "Nos prénoms", text }); return; } catch (e) { if (e.name === "AbortError") return; } }
+  try { await navigator.clipboard.writeText(text); toast("Liste copiée"); } catch {}
+});
+
+// ---------- Animation de match ----------
+function celebrate(n) {
+  const x = entry(n), g = x[1];
+  const col = g === "f" ? "var(--fille)" : g === "g" ? "var(--garcon)" : "var(--mixte)";
+  $("#mt-a").textContent = initial(duo.a); $("#mt-b").textContent = initial(duo.b);
+  const nm = $("#mt-name"); nm.textContent = n; nm.style.color = col; nm.style.fontSize = Math.min(84, nameSize(n) * 1.2) + "px";
+  const va = votes.a.get(n) || 0, vb = votes.b.get(n) || 0;
+  $("#mt-sub").innerHTML = `${esc(duo.a)} et ${esc(duo.b)} l'aiment tous les deux.` + (va === 2 && vb === 2 ? `<br><span class="gold-tag">★★ Double coup de cœur</span>` : "");
+  const m = $("#match");
+  m.classList.remove("on"); void m.offsetWidth; m.classList.add("on");
+  buzz([30, 60, 30, 60, 80]);
+  confetti(g);
+}
+function nextQueued() {
+  const n = matchQueue.shift();
+  if (n && matches.has(n)) celebrate(n);
+}
+function closeMatch() { $("#match").classList.remove("on"); stopConfetti(); setTimeout(nextQueued, 400); }
+$("#mt-continue").addEventListener("click", closeMatch);
+$("#mt-see").addEventListener("click", () => { matchQueue = []; closeMatch(); openSheet("sh-matches"); });
+
+let cf = null;
+function confetti(g) {
+  const cv = $("#confetti"), ctx = cv.getContext("2d");
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; ctx.scale(dpr, dpr);
+  const css = getComputedStyle(document.documentElement);
+  const main = css.getPropertyValue(g === "f" ? "--fille" : g === "g" ? "--garcon" : "--mixte").trim();
+  const cols = [main, main, "#EE6A78", "#E3A93B", "#24212C", "#F4C9D1"];
+  const P = [];
+  const cx = innerWidth / 2, cy = innerHeight * 0.36;
+  for (let i = 0; i < 110; i++) {
+    const a = Math.random() * Math.PI * 2, sp = 4 + Math.random() * 9;
+    P.push({ x: cx, y: cy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 4, r: 3 + Math.random() * 5, c: cols[i % cols.length], rot: Math.random() * 6, vr: (Math.random() - .5) * .3, heart: i % 5 === 0, life: 0 });
+  }
+  const t0 = performance.now();
+  const heart = (x, y, s) => { ctx.beginPath(); ctx.moveTo(x, y + s * .3); ctx.bezierCurveTo(x, y, x - s * .5, y, x - s * .5, y + s * .3); ctx.bezierCurveTo(x - s * .5, y + s * .6, x, y + s * .8, x, y + s); ctx.bezierCurveTo(x, y + s * .8, x + s * .5, y + s * .6, x + s * .5, y + s * .3); ctx.bezierCurveTo(x + s * .5, y, x, y, x, y + s * .3); ctx.fill(); };
+  const step = (t) => {
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    const el = (t - t0) / 1000;
+    for (const p of P) {
+      p.vx *= 0.985; p.vy = p.vy * 0.985 + 0.22; p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+      ctx.save(); ctx.globalAlpha = Math.max(0, 1 - el / 3.2); ctx.fillStyle = p.c; ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+      if (p.heart) heart(0, -p.r, p.r * 2.4); else ctx.fillRect(-p.r, -p.r / 2.4, p.r * 2, p.r / 1.2);
+      ctx.restore();
+    }
+    if (el < 3.3) cf = requestAnimationFrame(step); else ctx.clearRect(0, 0, innerWidth, innerHeight);
+  };
+  stopConfetti(); cf = requestAnimationFrame(step);
+}
+function stopConfetti() { if (cf) cancelAnimationFrame(cf); cf = null; const cv = $("#confetti"); cv.getContext("2d").clearRect(0, 0, cv.width, cv.height); }
+
+// ---------- Lancement ----------
+const urlCode = new URLSearchParams(location.search).get("c");
+if (urlCode) window.history.replaceState(null, "", "/");
+if (urlCode && (!session || session.code !== urlCode.toUpperCase())) {
+  joinCode(urlCode);
+} else if (session) {
+  duo = { code: session.code, a: "", b: "" };
+  startMain();
+} else {
+  show("s-welcome");
+}
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
+})();
+</script>
+</body>
+</html>
